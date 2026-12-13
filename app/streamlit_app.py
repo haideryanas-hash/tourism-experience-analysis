@@ -219,7 +219,7 @@ with tabs[0]:
 
     c3, c4 = st.columns(2)
     with c3:
-        ct = pd.crosstab(d["Continent"], d["VisitMode"], normalize="index")[MODES].reset_index().melt(id_vars="Continent", var_name="Mode", value_name="Share")
+        ct = pd.crosstab(d["Continent"], d["VisitMode"], normalize="index").reindex(columns=MODES, fill_value=0).reset_index().melt(id_vars="Continent", var_name="Mode", value_name="Share")
         fig = px.bar(ct, x="Share", y="Continent", color="Mode", orientation="h", color_discrete_map=MODE_COLORS,
                      title="Visit mode by traveller continent", barmode="stack", height=360)
         fig.update_xaxes(tickformat=".0%")
@@ -244,8 +244,10 @@ with tabs[0]:
         fig.update_layout(title="Yearly volume and satisfaction", height=340, legend=dict(orientation="h", y=-0.2))
         show_plot(fig)
     with c6:
-        ct = pd.crosstab(d["AttractionType"], d["VisitMode"], normalize="index")[MODES]
-        lift = ct.div(d["VisitMode"].value_counts(normalize=True)[MODES], axis=1)
+        # filters can leave some visit modes out, so always reindex to all five (missing -> 0 / blank)
+        ct = pd.crosstab(d["AttractionType"], d["VisitMode"], normalize="index").reindex(columns=MODES, fill_value=0)
+        overall = d["VisitMode"].value_counts(normalize=True).reindex(MODES)
+        lift = ct.div(overall.where(overall > 0), axis=1)
         fig = px.imshow(lift.round(2), color_continuous_scale="RdBu_r", color_continuous_midpoint=1, zmin=0.3, zmax=1.8, aspect="auto",
                         title="Who visits what? Lift of visit mode per attraction type (>1 = over-represented)", text_auto=True, height=340)
         fig.update_layout(coloraxis_showscale=False)
