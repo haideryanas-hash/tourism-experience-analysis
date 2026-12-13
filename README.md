@@ -1,5 +1,7 @@
 # 🧭 Tourism Experience Analytics
 
+Streamlit Application - https://tourism-experience-analysis-kj6jlgyzr35xqc8e8lgbry.streamlit.app/
+
 **Classification, prediction and recommendation system for tourism** — an end-to-end data-science project:
 data cleaning → SQL warehouse → EDA → three machine-learning tasks → customer segmentation → interactive Streamlit app.
 
