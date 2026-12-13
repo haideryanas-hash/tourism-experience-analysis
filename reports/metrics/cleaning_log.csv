@@ -1,0 +1,20 @@
+Step,Table,Issue,Action,RowsAffected
+1,Continent/Region/Country,Placeholder '-' used for unknown (Id 0),Relabelled as 'Unknown' / 'Unspecified',3
+2,Country,Inconsistent casing / stray whitespace in country names (e.g. 'NIGERIA'),Trimmed and title-cased when all-upper/all-lower,1
+3,Country,"Continent names stored as countries (Id 62 'Asia', Id 120 'Europe'; no region)",Renamed to 'Unspecified (Asia/Europe)'; kept so the users are not lost,2
+4,Country,Duplicate country 'Cyprus' (Id 76 and Id 149),Merged into Id 76 (the Id actually used by users); city links re-pointed,1
+5,City,Missing city name (NaN) and '-' placeholders,Set to 'Unknown',9
+6,City,"Stray whitespace / inconsistent casing (e.g. 'legian bali', 'NIGERIA')","Trimmed, collapsed spaces, title-cased when all-lower or all-upper",211
+7,City,"Spelling variants of one city inside the same country (e.g. 'Hong Kong'/'Hongkong', 'Ubud Bali'/'Ubud .Bali')",Merged to the most-used spelling (lookup CountryId + normalised name),35
+8,User,Missing CityId,Set to Unknown city (Id 0),4
+9,User,CityId belongs to a different country than the user's CountryId (e.g. 'Melbourne' linked to the USA for an Australian user),"Re-linked via (city name, user's country); every case was resolvable",6044
+10,User,Region/Continent inconsistent with the user's country (Cyprus listed in two regions),Region & Continent re-derived from CountryId,1
+11,User,Region = 0 (unspecified) for users whose 'country' is just 'Asia'/'Europe',Kept as 'Unspecified'; Continent retained from the user record,19
+12,Updated_Item,"AttractionTypeId is text ('Museum','Temple','Market','Beach','Park') for 1,668 catalogue rows; mixed with numeric Ids",Numeric Ids joined to Type table; text categories kept as AttractionType and mapped to the same 4 interest groups,1668
+13,Updated_Item,Catalogue attractions reference city Ids that were merged/relabelled in City,Re-pointed to the canonical city Id,8
+14,Item,"AttractionCityId 1/2/3 points to Douala / South Region / N'Djamena (Cameroon/Chad) although all 30 attractions are in Bali, Malang and Yogyakarta (Indonesia)",Re-pointed to the Bali / Malang / Yogyakarta rows of City (Indonesia),30
+15,Updated_Item,"1,668 generic placeholder attractions ('Main Street, <city>') with no transactions, no real name/address",Kept in dim_attraction flagged IsRated=False; EXCLUDED from model training (no behavioural data),1668
+16,Transaction,"Duplicate records: identical user, attraction, year, month, mode and rating under different TransactionIds","Dropped, keeping the first occurrence",3722
+17,Transaction,"Rating outside 1-5, month outside 1-12 or implausible year",Validated - none found (rows would be dropped),0
+18,Transaction,Year and month stored in two numeric columns,"Added VisitDate (first day of month, ISO format) and VisitQuarter",49208
+19,Master,Separate transaction / user / city / country / region / continent / mode / type / item tables,"Joined into one denormalised, analysis-ready table",49208

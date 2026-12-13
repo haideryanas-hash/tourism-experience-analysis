@@ -1,0 +1,1 @@
+{"params": {"reg_lambda": 20, "num_leaves": 31, "n_estimators": 250, "min_child_samples": 200, "learning_rate": 0.02, "colsample_bytree": 0.5}, "weights": [1.0, 0.11060571524737557, 0.14126172502473833, 0.20388952335880875, 0.37584800787650624]}

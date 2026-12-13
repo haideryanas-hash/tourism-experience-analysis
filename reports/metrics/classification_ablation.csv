@@ -1,0 +1,8 @@
+Variant,CV_Accuracy,CV_F1_macro,CV_F1_macro_sd,CV_F1_weighted
+Final feature set,0.3777,0.2912,0.0082,0.4008
++ Rating (known only after the visit),0.3774,0.2913,0.007,0.4001
++ City (target-encoded),0.3683,0.2853,0.0044,0.3913
+− Prior-visit history,0.3625,0.2777,0.0075,0.3857
+− Traveller geography,0.3474,0.2591,0.0035,0.3702
+− Attraction attributes,0.3463,0.2695,0.0058,0.3681
+− Month & year,0.3605,0.2771,0.0064,0.3841

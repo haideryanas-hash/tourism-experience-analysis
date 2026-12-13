@@ -1,0 +1,19 @@
+{
+  "warm_weights": {
+    "context": 0.225,
+    "knn": 0.45,
+    "svd": 0.0,
+    "content": 0.225,
+    "quality": 0.1
+  },
+  "cold_weights": {
+    "context": 0.8,
+    "quality": 0.2
+  },
+  "rating_blend_weights": {
+    "User + item bias": 0.5542618708234396,
+    "Item-kNN CF": 8.024317621719199,
+    "SVD CF": 0.0,
+    "Content-based": 0.0
+  }
+}

@@ -1,0 +1,8 @@
+Model,RMSE,MAE
+Global mean,0.9364,0.7364
+Item mean,0.9002,0.7134
+User + item bias,0.8866,0.6951
+Item-kNN CF,0.8986,0.7119
+SVD CF,0.8866,0.6954
+Content-based,0.8949,0.7001
+Hybrid (blend),0.8849,0.6955

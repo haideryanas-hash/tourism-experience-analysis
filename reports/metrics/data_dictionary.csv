@@ -1,0 +1,17 @@
+Column,Description,Source
+TransactionId,Unique id of the visit/review record,Transaction.xlsx
+UserId,Unique traveller id,Transaction.xlsx
+VisitYear / VisitMonth,Year (2013-2022) and month (1-12) of the visit,Transaction.xlsx
+VisitDate,Visit date standardised to the 1st of the month (ISO yyyy-mm-dd),Derived
+VisitQuarter,Calendar quarter of the visit (1-4),Derived
+VisitModeId / VisitMode,"Travel companion type: Business, Couples, Family, Friends, Solo",Transaction + Mode
+AttractionId / Attraction,Id and name of the visited attraction,Transaction + Item
+AttractionTypeId / AttractionType,"One of 17 official attraction types (Beaches, Waterfalls, ...)",Item + Type
+AttractionTypeGroup,"4 broad interest groups: Beach, Nature & Outdoors, Culture & Heritage, Urban & Leisure",Derived (config.TYPE_GROUP)
+AttractionCityId / AttractionCity,"Destination city (Bali, Malang, Yogyakarta) - corrected, see cleaning log",Item (fixed)
+AttractionCountry,Destination country (Indonesia for all rated attractions),Derived
+Rating,"Traveller's rating of the attraction, integer 1 (worst) - 5 (best)",Transaction.xlsx
+ContinentId / Continent,Continent the traveller lives in,User + Continent
+RegionId / Region,Region of the traveller (e.g. South East Asia) - re-derived from country,User + Region
+CountryId / Country,Country of the traveller (Cyprus duplicate merged),User + Country
+CityId / City,Home city of the traveller - re-linked to the correct country,User + City

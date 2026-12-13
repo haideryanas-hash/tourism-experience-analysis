@@ -1,0 +1,88 @@
+{
+  "selected_model": "LightGBM (tuned) + decision weights",
+  "best_params": {
+    "reg_lambda": 20,
+    "num_leaves": 31,
+    "n_estimators": 250,
+    "min_child_samples": 200,
+    "learning_rate": 0.02,
+    "colsample_bytree": 0.5
+  },
+  "decision_weights": {
+    "Business": 1.0,
+    "Couples": 0.11060571524737557,
+    "Family": 0.14126172502473833,
+    "Friends": 0.20388952335880875,
+    "Solo": 0.37584800787650624
+  },
+  "holdout": {
+    "Accuracy": 0.4470948012232416,
+    "Precision_macro": 0.3185912203794539,
+    "Recall_macro": 0.3229442508941479,
+    "F1_macro": 0.317819337806398,
+    "F1_weighted": 0.4418949071687018,
+    "AUC_ovr": 0.6836630019921793,
+    "Top2_Accuracy": 0.7380224260958206
+  },
+  "cv": {
+    "CV_Accuracy": 0.4503274277882126,
+    "CV_F1_macro": 0.32299907184613064,
+    "CV_F1_weighted": 0.4468302410004324
+  },
+  "majority_accuracy": 0.4200815494393476,
+  "per_class_recall": {
+    "Business": 0.13385826771653545,
+    "Couples": 0.600825042465421,
+    "Family": 0.46533923303834807,
+    "Friends": 0.24343434343434345,
+    "Solo": 0.17126436781609194
+  },
+  "per_class_f1": {
+    "Business": 0.09826589595375723,
+    "Couples": 0.5647166153495268,
+    "Family": 0.4800304298212248,
+    "Friends": 0.2751141552511416,
+    "Solo": 0.17096959265633965
+  },
+  "per_class_precision": {
+    "Business": 0.0776255707762557,
+    "Couples": 0.5327022375215146,
+    "Family": 0.4956794972505892,
+    "Friends": 0.31627296587926507,
+    "Solo": 0.1706758304696449
+  },
+  "top_features": [
+    {
+      "feature": "Country",
+      "importance": 0.0328,
+      "std": 0.0008
+    },
+    {
+      "feature": "AttractionId",
+      "importance": 0.0314,
+      "std": 0.0021
+    },
+    {
+      "feature": "VisitMonth",
+      "importance": 0.0148,
+      "std": 0.0028
+    },
+    {
+      "feature": "prior_share_Friends",
+      "importance": 0.0054,
+      "std": 0.0012
+    },
+    {
+      "feature": "prior_share_Family",
+      "importance": 0.0041,
+      "std": 0.0008
+    },
+    {
+      "feature": "prior_share_Solo",
+      "importance": 0.004,
+      "std": 0.0017
+    }
+  ],
+  "n_train": 39398,
+  "n_test": 9810
+}

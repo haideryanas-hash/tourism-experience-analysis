@@ -1,0 +1,54 @@
+{
+  "selected_model": "LightGBM",
+  "best_params": {},
+  "holdout": {
+    "R2": 0.12119843219808468,
+    "RMSE": 0.9006730071436402,
+    "MAE": 0.7112626896624005,
+    "Within1Star": 0.782262996941896
+  },
+  "cv": {
+    "CV_R2": 0.1279921230178093,
+    "CV_R2_sd": 0.004838500483138173,
+    "CV_RMSE": 0.9145860744378382,
+    "CV_RMSE_sd": 0.008346788298712281,
+    "CV_MAE": 0.7169809811631584
+  },
+  "baseline_rmse": 0.9607755208203952,
+  "attraction_mean_rmse": 0.9151652474363119,
+  "attraction_mean_r2": 0.09269027032902322,
+  "top_features": [
+    {
+      "feature": "AttractionId",
+      "importance": 0.1816,
+      "std": 0.007
+    },
+    {
+      "feature": "VisitMonth",
+      "importance": 0.0283,
+      "std": 0.0039
+    },
+    {
+      "feature": "VisitYear",
+      "importance": 0.0159,
+      "std": 0.0028
+    },
+    {
+      "feature": "Country",
+      "importance": 0.0092,
+      "std": 0.0011
+    },
+    {
+      "feature": "attr_log_visits",
+      "importance": 0.005,
+      "std": 0.0009
+    },
+    {
+      "feature": "Continent",
+      "importance": 0.0043,
+      "std": 0.0005
+    }
+  ],
+  "n_train": 39398,
+  "n_test": 9810
+}

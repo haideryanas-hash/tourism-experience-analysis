@@ -1,0 +1,14 @@
+Test,Variables,Statistic,EffectSize,p_value
+Chi-square (Cramér's V),VisitMode × Continent,2434.9,0.111,<1e-300
+Chi-square (Cramér's V),VisitMode × Region,3282.0,0.127,<1e-300
+Chi-square (Cramér's V),VisitMode × Country,4733.0,0.145,<1e-300
+Chi-square (Cramér's V),VisitMode × AttractionType,5417.1,0.165,<1e-300
+Chi-square (Cramér's V),VisitMode × AttractionCity,1438.9,0.121,<1e-300
+Chi-square (Cramér's V),VisitMode × VisitMonth,1302.0,0.08,4.64e-244
+Chi-square (Cramér's V),VisitMode × VisitYear,413.5,0.044,1.16e-65
+Kruskal-Wallis (Rating),Rating ~ AttractionType,3544.0,0.0717,<1e-300
+Kruskal-Wallis (Rating),Rating ~ VisitMode,125.0,0.0025,4.66e-26
+Kruskal-Wallis (Rating),Rating ~ Continent,108.8,0.0021,1.29e-22
+Kruskal-Wallis (Rating),Rating ~ VisitMonth,89.2,0.0016,2.43e-14
+Spearman correlation,Rating ~ VisitYear,0.0097,0.0097,3.16e-02
+Spearman correlation,Rating ~ VisitMonth,0.0139,0.0139,2.06e-03
